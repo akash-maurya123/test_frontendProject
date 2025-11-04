@@ -50,7 +50,7 @@ const DashboardContent = () => {
   // Fetch Projects
   const fetchProjects = async () => {
     try {
-      const res = await axios.get(API_URL);
+      const res = await axios.get(`${API_URL}/api/projects`);
       setProjects(res.data);
     } catch (error) {
       console.error("Error fetching projects:", error);
@@ -99,9 +99,9 @@ const DashboardContent = () => {
 
     try {
       if (editId) {
-        await axios.put(`${API_URL}/${editId}`, payload);
+        await axios.put(`${API_URL}/api/projects/${editId}`, payload);
       } else {
-        await axios.post(API_URL, payload);
+        await axios.post(`${API_URL}/api/projects`, payload);
       }
       fetchProjects();
       setOpen(false);
@@ -113,7 +113,7 @@ const DashboardContent = () => {
   // Delete Project
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`${API_URL}/${id}`);
+      await axios.delete(`${API_URL}/api/projects/${id}`);
       fetchProjects();
     } catch (error) {
       console.error("Error deleting project:", error);
@@ -168,13 +168,14 @@ const DashboardContent = () => {
       </Grid>
 
       {/* Projects Table */}
-      <TableContainer component={Paper} sx={{ borderRadius: 3, boxShadow: 3 }}>
+      <TableContainer component={Paper} sx={{ borderRadius: 3, boxShadow: 1 }}>
         <Table>
           <TableHead sx={{ bgcolor: "#1976d2" }}>
             <TableRow>
               <TableCell sx={{ color: "#fff" }}>Image</TableCell>
               <TableCell sx={{ color: "#fff" }}>Title</TableCell>
-              <TableCell sx={{ color: "#fff" }}>Description</TableCell>
+              <TableCell sx={{ color: "#fff", width: "200px" }}>Description</TableCell>
+
               <TableCell sx={{ color: "#fff" }}>Technology</TableCell>
               <TableCell sx={{ color: "#fff" }}>Type</TableCell>
               <TableCell sx={{ color: "#fff" }}>Actions</TableCell>

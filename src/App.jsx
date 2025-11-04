@@ -63,15 +63,13 @@ const App = () => {
   return (
     <Router>
       <Box sx={{ display: "flex" }}>
-        {/* Sidebar */}
         <Sidebar />
-
-        {/* Main Content */}
-        <Box sx={{ flexGrow: 1 }}>
+        <Box >
           <Navbar />
           <Box sx={{ p: 8 }}>
             <Routes>
               <Route path="/" element={<DashboardContent />} />
+              <Route path="/projects" element={<DashboardContent />} />
               <Route path="/about" element={<About />} />
               <Route path="/experience" element={<Experience/>} />
             </Routes>

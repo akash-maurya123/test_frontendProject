@@ -26,7 +26,7 @@ const Sidebar = () => {
           <ListItemText sx={{ color: "#fff" }} primary="Dashboard" />
         </ListItem>
 
-        <ListItem button component={Link} to="/">
+        <ListItem button component={Link} to="/projects">
           <ListItemIcon sx={{ color: "#fff" }}>
             <WorkIcon />
           </ListItemIcon>
